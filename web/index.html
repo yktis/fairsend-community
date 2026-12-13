@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FairSend Community</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor" />
+          <path
+            d="M6 10h20v13H6zM6 10l10 8 10-8"
+            stroke="white"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <strong>FairSend</strong><span>Community</span>
+        <a
+          href="https://github.com/yktis/fairsend-community"
+          target="_blank"
+          rel="noreferrer"
+          >Source code ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="label">Transactional email</p>
+          <h1>Outbox</h1>
+        </div>
+        <span class="badge" id="mode">Connecting</span>
+      </div>
+      <div class="columns">
+        <div>
+          <section>
+            <h2>New email</h2>
+            <form id="compose">
+              <label
+                >From<input
+                  id="from"
+                  required
+                  type="email"
+                  placeholder="team@example.org"
+              /></label>
+              <label
+                >To<input
+                  id="to"
+                  required
+                  type="email"
+                  placeholder="reader@example.org"
+              /></label>
+              <label
+                >Subject<input
+                  id="subject"
+                  required
+                  maxlength="200"
+                  placeholder="Welcome aboard"
+              /></label>
+              <label
+                >Message<textarea
+                  id="text"
+                  rows="5"
+                  maxlength="32000"
+                  required
+                  placeholder="Write a plain text email"
+                ></textarea>
+              </label>
+              <div class="actions">
+                <button class="primary" id="submit" value="send">
+                  Save preview
+                </button>
+                <button value="test">Validate only</button>
+              </div>
+              <p id="notice" role="status"></p>
+            </form>
+          </section>
+          <details>
+            <summary>Suppressed addresses <small id="blocked"></small></summary>
+            <p>
+              Block future delivery to an address. This action is permanent in
+              this dashboard.
+            </p>
+            <form id="block">
+              <label>Email<input id="address" required type="email" /></label
+              ><button>Suppress address</button>
+            </form>
+            <ul id="addresses"></ul>
+          </details>
+        </div>
+        <section class="history">
+          <div class="heading">
+            <h2>Recent emails</h2>
+            <select aria-label="Filter by status" id="filter">
+              <option value="">All statuses</option>
+              <option value="queued">Queued</option>
+              <option value="sending">Sending</option>
+              <option value="previewed">Previewed</option>
+              <option value="sent">Sent</option>
+              <option value="suppressed">Suppressed</option>
+              <option value="unknown">Unknown</option>
+            </select>
+          </div>
+          <div id="rows"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

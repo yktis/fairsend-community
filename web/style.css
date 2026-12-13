@@ -1,0 +1,274 @@
+:root {
+  --ink: #192238;
+  --muted: #606d82;
+  --border: #dde2eb;
+  --accent: #076952;
+  --light: #ddf6ed;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #f6f7fb;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+nav,
+main {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+nav,
+.intro,
+.heading,
+.actions,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+nav {
+  height: 74px;
+}
+nav svg {
+  width: 34px;
+  color: var(--accent);
+}
+nav strong {
+  font-size: 21px;
+  letter-spacing: -0.8px;
+}
+nav span,
+nav a,
+small,
+.note,
+details p {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+}
+nav span {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+nav a {
+  text-decoration: none;
+  margin-left: auto;
+}
+a:hover {
+  text-decoration: underline;
+}
+.intro,
+.heading,
+.line {
+  justify-content: space-between;
+}
+.intro {
+  margin: 40px 0 24px;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(340px, 2fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 50px;
+}
+section,
+details {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 3px 9px #20285804;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+label,
+summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+label small,
+summary small {
+  float: right;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #cbd1df;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+input,
+textarea,
+label select {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  margin-top: 6px;
+}
+textarea {
+  resize: vertical;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  padding: 10px 13px;
+}
+button:hover {
+  background: var(--light);
+}
+button:disabled {
+  opacity: 0.6;
+}
+.primary,
+.primary:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.primary:hover {
+  filter: brightness(1.12);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 99px;
+  padding: 5px 11px;
+  background: var(--light);
+  color: var(--accent);
+}
+.warn,
+#notice.error {
+  color: #993609;
+}
+.warn {
+  background: #fff2df;
+}
+#notice {
+  font-size: 14px;
+  color: var(--accent);
+}
+#notice:empty {
+  display: none;
+}
+.heading select,
+article button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+article,
+.empty {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 18px;
+  overflow-wrap: anywhere;
+}
+article p {
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+article .actions {
+  margin-top: 12px;
+}
+.empty {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.empty strong {
+  display: block;
+  margin: 8px 0;
+  color: var(--ink);
+}
+.empty svg {
+  color: var(--accent);
+  width: 50px;
+}
+.note,
+details {
+  margin-top: 16px;
+}
+details p {
+  margin-top: 12px;
+}
+ul {
+  padding-left: 15px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    margin: 24px 0 18px;
+  }
+  section,
+  details {
+    padding: 18px;
+  }
+  nav {
+    height: 62px;
+  }
+  .empty {
+    padding: 34px 0;
+  }
+}
+@media (max-width: 430px) {
+  nav span {
+    display: none;
+  }
+  .actions {
+    gap: 6px;
+  }
+  button {
+    padding: 9px;
+    font-size: 13px;
+  }
+}
