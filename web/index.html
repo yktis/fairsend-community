@@ -27,6 +27,7 @@
           rel="noreferrer"
           >Source code ↗</a
         >
+        <button id="theme" aria-label="Change color theme">Auto</button>
       </nav>
     </header>
     <main>
@@ -40,7 +41,10 @@
       <div class="columns">
         <div>
           <section>
-            <h2>New email</h2>
+            <div class="heading">
+              <h2>New email</h2>
+              <button type="button" id="example">Try an invitation</button>
+            </div>
             <form id="compose">
               <label
                 >From<input
@@ -81,6 +85,15 @@
               <p id="notice" role="status"></p>
             </form>
           </section>
+          <details id="request">
+            <summary>Test with the local API</summary>
+            <p>
+              Use this JSON body with POST /v1/emails/test. Include Content-Type
+              application/json and a unique Idempotency-Key of at least 8
+              characters. This endpoint validates without sending.
+            </p>
+            <pre id="snippet"></pre>
+          </details>
           <details>
             <summary>Suppressed addresses <small id="blocked"></small></summary>
             <p>
@@ -107,6 +120,12 @@
               <option value="unknown">Unknown</option>
             </select>
           </div>
+          <input
+            id="query"
+            type="search"
+            aria-label="Search history"
+            placeholder="Search subject or address"
+          />
           <div id="rows"></div>
         </section>
       </div>

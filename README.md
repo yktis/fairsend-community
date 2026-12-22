@@ -18,6 +18,8 @@ npm start
 
 Open [127.0.0.1:4320](http://127.0.0.1:4320). Enter two example addresses, a subject and plain text. **Validate only** checks the request without saving it. **Save preview** adds the email to your local outbox.
 
+Select **Try an invitation** to load a sample, then **Validate only**. Expand **Test with the local API** to inspect the current JSON body. Filter recent messages by address, subject and status. The theme button cycles through system, dark and light modes.
+
 **For a single trusted user.** The local API has no login. Keep it on loopback, use one process per database and protect the unencrypted `data/` directory. Read [SECURITY.md](SECURITY.md) before enabling delivery.
 
 ## Try the API

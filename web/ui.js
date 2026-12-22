@@ -57,28 +57,59 @@ async function refresh() {
     notice("Cannot load local data. Check the server and reload.", true);
   }
 }
-$("filter").onchange = () => {
-  last = "";
-  refresh();
-};
 
 const path = "/v1/emails";
 let mode, lastPayload, key;
+function preview() {
+  const fields = ["from", "to", "subject", "text"];
+  $("snippet").textContent = JSON.stringify(
+    Object.fromEntries(fields.map((id) => [id, $(id).value])),
+    null,
+    2,
+  );
+}
+$("compose").oninput = $("request").ontoggle = preview;
+$("example").onclick = () => {
+  if (!mode) return notice("Wait for the local server.", true);
+  if (
+    ($("text").value ||
+      $("subject").value ||
+      $("to").value ||
+      (!$("from").readOnly && $("from").value)) &&
+    !confirm("Replace the current email with an example?")
+  )
+    return;
+  if (!$("from").readOnly) $("from").value = "team@example.org";
+  $("to").value = "alex@example.org";
+  $("subject").value = "Join the design team";
+  $("text").value =
+    "Alex invited you to the Northwind workspace. Accept the invitation at https://example.org/invite/demo";
+  preview();
+  notice("Example ready. Choose Validate only to test without sending.");
+};
 function render(data) {
   if (mode !== data.mode || (data.sender && data.sender !== $("from").value)) {
     mode = data.mode;
+    $("mode").classList.toggle("live", mode === "smtp");
     $("from").readOnly = Boolean(data.sender);
     $("from").value = data.sender || "";
     $("mode").textContent = mode === "preview" ? "Local preview" : "Live SMTP";
     $("submit").textContent =
       mode === "preview" ? "Save preview" : "Send email";
   }
+  preview();
   $("addresses").replaceChildren(
     ...data.suppressions.map((email) => el("li", email)),
   );
   $("blocked").textContent = data.suppressions.length;
   $("rows").replaceChildren();
   for (const email of data.emails) {
+    if (
+      !(email.subject + " " + email.sender + " " + email.recipient)
+        .toLowerCase()
+        .includes($("query").value.trim().toLowerCase())
+    )
+      continue;
     if ($("filter").value && email.status !== $("filter").value) continue;
     const item = el("article"),
       line = el("div", "", "line");
@@ -98,7 +129,7 @@ function render(data) {
   }
   if (!$("rows").children.length)
     empty(
-      $("filter").value ? "No matches" : "No messages yet",
+      $("filter").value || $("query").value ? "No matches" : "No messages yet",
       "The latest 100 messages appear here.",
     );
 }
@@ -131,9 +162,11 @@ $("compose").onsubmit = async (event) => {
     });
     if (test) return notice("Valid format. Nothing queued or sent.");
     notice("Message " + result.status + ".");
-    $("filter").value = "";
+    $("filter").value = $("query").value = "";
+    last = "";
     $("text").value = "";
     $("subject").value = "";
+    preview();
     lastPayload = null;
     await refresh();
   } catch (e) {
@@ -154,6 +187,27 @@ $("block").onsubmit = async (event) => {
   } catch (e) {
     notice(e.message, true);
   }
+};
+$("query").oninput = $("filter").onchange = () => {
+  if (last) render(JSON.parse(last));
+};
+const themeKey = "fairsend-theme";
+function theme(choice) {
+  document.documentElement.dataset.theme = choice;
+  $("theme").textContent = choice;
+  $("theme").ariaLabel = "Theme: " + choice + ". Change theme";
+}
+theme("Auto");
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (["Dark", "Light"].includes(saved)) theme(saved);
+} catch {}
+$("theme").onclick = () => {
+  const current = document.documentElement.dataset.theme;
+  theme(current === "Auto" ? "Dark" : current === "Dark" ? "Light" : "Auto");
+  try {
+    localStorage.setItem(themeKey, $("theme").textContent);
+  } catch {}
 };
 await refresh();
 setInterval(refresh, 4000);
