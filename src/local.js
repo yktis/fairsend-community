@@ -45,7 +45,9 @@ async function parseBody(req) {
   }
   let data;
   try {
-    data = JSON.parse(Buffer.concat(chunks).toString());
+    // Do not silently replace invalid bytes in text intended for delivery.
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
+    data = JSON.parse(text);
   } catch {
     throw new InputError("Malformed JSON.");
   }
@@ -65,6 +67,9 @@ export function httpServer(app) {
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     try {

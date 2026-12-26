@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
+import nodemailer from "nodemailer";
 import { createApp } from "../src/emails.js";
 import { renderTextEmail } from "../src/email-content.js";
 
@@ -95,6 +96,30 @@ test("SMTP sends once with escaped HTML and TLS", async () => {
   assert.equal(list()[0].status, "sent");
   assert.ok(!JSON.stringify(list()).includes(config.auth.pass));
 });
+test("Nodemailer builds both message formats without an SMTP connection", async (t) => {
+  const transport = nodemailer.createTransport({
+    streamTransport: true,
+    buffer: true,
+    disableFileAccess: true,
+    disableUrlAccess: true,
+  });
+  let output;
+  const { app, submit, db } = setup(smtp(), async (message) => {
+    output = await transport.sendMail(message);
+    return { accepted: output.envelope.to };
+  });
+  t.after(() => db.close());
+  submit({ text: "Hello <reader>" });
+  await app.tick();
+  assert.deepEqual(output.envelope.to, [to]);
+  assert.equal(output.envelope.from, from);
+  const mime = output.message.toString();
+  assert.match(mime, /Content-Type: multipart\/alternative/i);
+  assert.match(mime, /Content-Type: text\/plain/i);
+  assert.match(mime, /Content-Type: text\/html/i);
+  assert.match(mime, /Subject: Welcome/);
+});
+
 test("suppression also protects queued messages", async () => {
   const { submit, app, list } = setup(smtp());
   submit();
